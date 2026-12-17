@@ -100,6 +100,26 @@ const catalog = {
       'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600'
     ],
     desc: 'Thoughtfully crafted everyday carry accessory combining sleek aesthetics with rugged practicality.'
+  },
+  Medical: {
+    baseNames: [
+      'Durex Extra Thin Condoms', 'Manforce Dotted Condoms', 'i-Pill Emergency Contraceptive', 'Unwanted-72 Tablet',
+      'Dolo 650 Paracetamol Strip', 'Crocin Advance Pain Relief', 'Digene Antacid Gel', 'Electral ORS Hydration Pack',
+      'Hansaplast Waterproof Band-Aids', 'Cotton Crepe Bandage Roll', 'Dettol Antiseptic Liquid', 'Betadine First-Aid Ointment',
+      'Volini Pain Relief Spray', 'Moov Fast Relief Cream', 'Vicks VapoRub Balm', 'Strepsils Sore Throat Lozenges',
+      'Digital Fever Thermometer', 'Pulse Oximeter Fingertip', 'Sterile Gauze & Cotton Kit', 'Instant Hand Sanitizer Gel'
+    ],
+    variants: ['Pack of 1', 'Pack of 3', 'Family Pack', 'Travel Size', 'Discreet Pack'],
+    minPrice: 45,
+    maxPrice: 1299,
+    images: [
+      'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600',
+      'https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=600',
+      'https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=600',
+      'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600',
+      'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=600'
+    ],
+    desc: '100% genuine pharmacy & wellness essential delivered in 10 minutes with sealed, discreet packaging.'
   }
 };
 
