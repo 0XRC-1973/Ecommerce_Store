@@ -1,0 +1,29 @@
+CREATE TABLE IF NOT EXISTS users (
+  id SERIAL PRIMARY KEY,
+  firebase_uid VARCHAR(128) UNIQUE NOT NULL,
+  name VARCHAR(100),
+  email VARCHAR(150) UNIQUE NOT NULL,
+  avatar_url TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS products (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(200) NOT NULL,
+  description TEXT,
+  price NUMERIC(10, 2) NOT NULL,
+  category VARCHAR(100),
+  image_url TEXT,
+  stock INT DEFAULT 10,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS orders (
+  id SERIAL PRIMARY KEY,
+  user_uid VARCHAR(128) REFERENCES users(firebase_uid),
+  total_amount NUMERIC(10, 2) NOT NULL,
+  shipping_address TEXT NOT NULL,
+  status VARCHAR(50) DEFAULT 'Confirmed',
+  items JSONB NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
