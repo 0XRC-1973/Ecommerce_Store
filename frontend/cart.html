@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cart & Orders | CodeAlpha Store</title>
+  <title>Cart & Checkout | CodeAlphaMart</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -23,11 +23,11 @@
         <h3 style="margin-bottom: 14px;">Order Summary</h3>
         <p style="display:flex; justify-content:space-between; margin-bottom:12px;">
           <span>Total Amount:</span>
-          <strong id="cart-total" style="color: var(--accent);">₹0</strong>
+          <strong id="cart-total" style="color: var(--accent); font-size:1.15rem;">₹0</strong>
         </p>
         <label for="address" style="font-size:0.85rem; color: var(--text-muted);">Shipping Address</label>
         <textarea id="address" rows="3" class="address-input" placeholder="House No, Street, City, PIN..."></textarea>
-        <button class="btn-primary" id="place-order-btn">Place Order</button>
+        <button class="btn-primary" id="open-pay-modal-btn">Proceed to Pay →</button>
         <p class="status-msg" id="order-status"></p>
       </div>
     </div>
@@ -35,6 +35,69 @@
     <h2 style="margin: 40px 0 16px;">My Past Orders</h2>
     <div id="orders-list" style="color: var(--text-muted);">Loading orders...</div>
   </main>
+
+  <!-- Payment Gateway Modal -->
+  <div class="modal-overlay hidden" id="payment-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🔒 CodeAlpha Pay</h3>
+        <button class="modal-close" id="close-pay-modal">✕</button>
+      </div>
+
+      <div class="pay-amount-banner">
+        <span style="font-size:0.88rem; color: var(--text-muted);">Payable Amount</span>
+        <strong id="modal-pay-amount" style="font-size:1.25rem; color: var(--accent);">₹0</strong>
+      </div>
+
+      <div class="pay-tabs">
+        <button class="pay-tab active" data-method="UPI">📱 UPI</button>
+        <button class="pay-tab" data-method="Card">💳 Card</button>
+        <button class="pay-tab" data-method="COD">💵 COD</button>
+      </div>
+
+      <!-- UPI Section -->
+      <div id="pay-section-UPI">
+        <div class="upi-apps">
+          <div class="upi-chip" onclick="document.getElementById('upi-id').value='rimish@okaxis'">GPay</div>
+          <div class="upi-chip" onclick="document.getElementById('upi-id').value='rimish@ybl'">PhonePe</div>
+          <div class="upi-chip" onclick="document.getElementById('upi-id').value='rimish@paytm'">Paytm</div>
+        </div>
+        <div class="form-group">
+          <label for="upi-id">Enter UPI ID</label>
+          <input type="text" id="upi-id" class="search-input" placeholder="yourname@upi" />
+        </div>
+      </div>
+
+      <!-- Card Section -->
+      <div id="pay-section-Card" class="hidden">
+        <div class="form-group">
+          <label for="card-num">Card Number</label>
+          <input type="text" id="card-num" class="search-input" placeholder="4532 8810 2341 9012" maxlength="19" />
+        </div>
+        <div class="card-row">
+          <div class="form-group">
+            <label for="card-exp">Expiry (MM/YY)</label>
+            <input type="text" id="card-exp" class="search-input" placeholder="12/28" maxlength="5" />
+          </div>
+          <div class="form-group">
+            <label for="card-cvv">CVV</label>
+            <input type="password" id="card-cvv" class="search-input" placeholder="•••" maxlength="3" />
+          </div>
+        </div>
+      </div>
+
+      <!-- COD Section -->
+      <div id="pay-section-COD" class="hidden">
+        <p style="font-size:0.9rem; color: var(--text-muted); margin-bottom: 14px; line-height:1.5;">
+          Pay via Cash or UPI QR directly at your doorstep when your order arrives in 10 mins.
+        </p>
+      </div>
+
+      <button class="btn-primary" id="confirm-pay-btn">Pay Now</button>
+      <p class="status-msg" id="pay-modal-status"></p>
+      <p class="secure-note">🔐 256-bit SSL Encrypted • Test Payment Gateway</p>
+    </div>
+  </div>
 
   <script type="module" src="js/cart.js"></script>
 </body>

@@ -3,29 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CodeAlpha Store</title>
+  <title>CodeAlpha Store — Express Delivery</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <nav class="navbar">
-    <a href="index.html" class="nav-brand">CodeAlpha Store</a>
+    <div class="nav-left">
+      <a href="index.html" class="nav-brand">CodeAlpha<span style="color:#16a34a;">Mart</span></a>
+      <div class="location-box" id="open-location-modal" title="Change Delivery Location">
+        <span class="delivery-eta">⚡ Delivery in 10 mins</span>
+        <span class="location-text" id="nav-location-text">Detecting location... ▾</span>
+      </div>
+    </div>
+
+    <div class="nav-search-wrap">
+      <span class="nav-search-icon">🔍</span>
+      <input type="text" id="search-input" placeholder='Search "headphones", "hoodie", "watch"...' />
+    </div>
+
     <div class="nav-actions">
-      <a href="cart.html" class="nav-link">🛒 Cart <span class="cart-badge" id="cart-count">0</span></a>
       <div class="user-pill" id="user-info"></div>
       <button class="btn-outline" id="auth-btn">Login</button>
+      <a href="cart.html" class="blinkit-cart-btn" id="nav-cart-btn">
+        🛒 <span id="cart-summary-text">My Cart</span>
+      </a>
     </div>
   </nav>
 
   <main class="container">
-    <div class="controls-bar">
-      <input type="text" id="search-input" class="search-input" placeholder="Search products..." />
+    <section class="hero-banner">
+      <div>
+        <span class="hero-tag">⚡ SUPERFAST DELIVERY • BIG DEALS</span>
+        <h2>Tech, Fashion & Daily Essentials in Minutes</h2>
+        <p>Flipkart-level variety with Blinkit-speed doorstep delivery across India.</p>
+      </div>
+      <button class="btn-outline" style="background:#fff; color:#0f172a; border:none;" onclick="document.getElementById('open-location-modal').click()">
+        📍 Set Delivery Location
+      </button>
+    </section>
+
+    <div class="controls-bar" style="margin-bottom: 22px;">
       <div class="category-pills" id="category-pills">
-        <button class="pill-btn active" data-cat="All">All</button>
-        <button class="pill-btn" data-cat="Electronics">Electronics</button>
-        <button class="pill-btn" data-cat="Accessories">Accessories</button>
-        <button class="pill-btn" data-cat="Wearables">Wearables</button>
-        <button class="pill-btn" data-cat="Fashion">Fashion</button>
-        <button class="pill-btn" data-cat="Lifestyle">Lifestyle</button>
+        <button class="pill-btn active" data-cat="All">🔥 All (500)</button>
+        <button class="pill-btn" data-cat="Food">🍕 Food</button>
+        <button class="pill-btn" data-cat="Snacks">🍿 Snacks</button>
+        <button class="pill-btn" data-cat="Electronics">🎧 Electronics</button>
+        <button class="pill-btn" data-cat="Fashion">🧥 Hoodies & Fashion</button>
+        <button class="pill-btn" data-cat="Accessories">🎒 Accessories</button>
       </div>
     </div>
 
@@ -33,6 +57,25 @@
       <p style="color: var(--text-muted);">Loading products...</p>
     </div>
   </main>
+
+  <!-- Location Modal -->
+  <div class="modal-overlay hidden" id="location-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Change Delivery Location</h3>
+        <button class="modal-close" id="close-location-modal">✕</button>
+      </div>
+      <button class="btn-primary" id="detect-gps-btn" style="margin-bottom: 14px;">
+        📍 Detect My Current Location (GPS)
+      </button>
+      <div class="divider">OR ENTER MANUALLY</div>
+      <div class="form-group">
+        <input type="text" id="manual-location-input" class="search-input" placeholder="e.g. Knowledge Park III, Greater Noida" />
+      </div>
+      <button class="btn-outline" id="save-manual-location" style="width:100%;">Save Location</button>
+      <p class="status-msg" id="location-status"></p>
+    </div>
+  </div>
 
   <script type="module" src="js/app.js"></script>
 </body>

@@ -2,24 +2,28 @@ const express = require('express');
 const router = express.Router();
 const pool = require('../config/db');
 
-// POST create a new order
+// POST create a new order with payment details
 router.post('/', async (req, res) => {
   try {
-    const { user_uid, total_amount, shipping_address, items } = req.body;
+    const { user_uid, total_amount, shipping_address, items, payment_method, payment_id } = req.body;
     if (!user_uid || !total_amount || !shipping_address || !items || items.length === 0) {
       return res.status(400).json({ error: 'All order fields are required' });
     }
 
     const query = `
-      INSERT INTO orders (user_uid, total_amount, shipping_address, items)
-      VALUES ($1, $2, $3, $4)
+      INSERT INTO orders (user_uid, total_amount, shipping_address, items, payment_method, payment_id, status)
+      VALUES ($1, $2, $3, $4, $5, $6, $7)
       RETURNING *;
     `;
+    const status = payment_method === 'COD' ? 'Confirmed (COD)' : 'Paid & Confirmed';
     const result = await pool.query(query, [
       user_uid,
       total_amount,
       shipping_address,
-      JSON.stringify(items)
+      JSON.stringify(items),
+      payment_method || 'COD',
+      payment_id || `COD_${Date.now()}`,
+      status
     ]);
 
     res.status(201).json({ message: 'Order placed successfully', order: result.rows[0] });
