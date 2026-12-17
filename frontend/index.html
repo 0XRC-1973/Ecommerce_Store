@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeAlpha Store</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">CodeAlpha Store</a>
+    <div class="nav-actions">
+      <a href="cart.html" class="nav-link">🛒 Cart <span class="cart-badge" id="cart-count">0</span></a>
+      <div class="user-pill" id="user-info"></div>
+      <button class="btn-outline" id="auth-btn">Login</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="controls-bar">
+      <input type="text" id="search-input" class="search-input" placeholder="Search products..." />
+      <div class="category-pills" id="category-pills">
+        <button class="pill-btn active" data-cat="All">All</button>
+        <button class="pill-btn" data-cat="Electronics">Electronics</button>
+        <button class="pill-btn" data-cat="Accessories">Accessories</button>
+        <button class="pill-btn" data-cat="Wearables">Wearables</button>
+        <button class="pill-btn" data-cat="Fashion">Fashion</button>
+        <button class="pill-btn" data-cat="Lifestyle">Lifestyle</button>
+      </div>
+    </div>
+
+    <div class="product-grid" id="product-grid">
+      <p style="color: var(--text-muted);">Loading products...</p>
+    </div>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
