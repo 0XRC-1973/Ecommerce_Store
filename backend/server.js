@@ -3,6 +3,10 @@ const cors = require('cors');
 require('dotenv').config();
 const pool = require('./config/db');
 
+const productRoutes = require('./routes/products');
+const userRoutes = require('./routes/users');
+const orderRoutes = require('./routes/orders');
+
 const app = express();
 app.use(cors());
 app.use(express.json());
@@ -11,7 +15,6 @@ app.get('/', (req, res) => {
   res.json({ message: 'CodeAlpha E-commerce API is running' });
 });
 
-// DB connection test route
 app.get('/api/health', async (req, res) => {
   try {
     const result = await pool.query('SELECT NOW()');
@@ -20,6 +23,11 @@ app.get('/api/health', async (req, res) => {
     res.status(500).json({ status: 'DB Error', error: err.message });
   }
 });
+
+// API Routes
+app.use('/api/products', productRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/orders', orderRoutes);
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
