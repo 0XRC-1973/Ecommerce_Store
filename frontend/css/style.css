@@ -469,3 +469,136 @@ textarea.address-input {
   margin: 10px 0 14px;
   resize: vertical;
 }
+
+/* === GLASSMORPHISM & MODERN THEME OVERRIDES === */
+body {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(0, 229, 255, 0.14), transparent 35%),
+    radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.18), transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 1), #060913 100%);
+  background-attachment: fixed;
+}
+
+.navbar,
+.auth-card,
+.product-card,
+.detail-grid,
+.cart-item,
+.summary-card,
+.order-card,
+.profile-card {
+  background: rgba(19, 26, 42, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+.navbar {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.search-input,
+.input-box input,
+textarea.address-input {
+  background: rgba(11, 15, 25, 0.55);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.pill-btn {
+  background: rgba(19, 26, 42, 0.5);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0, 229, 255, 0.5);
+  box-shadow: 0 12px 36px rgba(0, 229, 255, 0.15);
+}
+
+.btn-primary {
+  box-shadow: 0 4px 18px rgba(0, 229, 255, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(0, 229, 255, 0.45);
+}
+
+/* Profile Page Styles */
+.profile-wrapper {
+  max-width: 540px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.profile-card {
+  border-radius: 20px;
+  padding: 32px;
+  text-align: center;
+}
+
+.avatar-upload-box {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 20px;
+}
+
+.profile-avatar-lg {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 24px rgba(0, 229, 255, 0.35);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.upload-badge {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s;
+}
+
+.upload-badge:hover {
+  transform: scale(1.1);
+}
+
+.profile-form {
+  text-align: left;
+  margin-top: 20px;
+}
+
+.user-pill-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--text-main);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: 0.2s;
+}
+
+.user-pill-link:hover {
+  border-color: var(--accent);
+  background: rgba(0, 229, 255, 0.1);
+}

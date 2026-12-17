@@ -11,12 +11,25 @@ const authBtn = document.getElementById("auth-btn");
 let selectedCategory = "All";
 
 // Auth state in Navbar
-onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(auth, async (user) => {
   if (user) {
-    const avatar = user.photoURL
-      ? `<img src="${user.photoURL}" class="user-avatar" alt="avatar" />`
-      : "";
-    userInfoEl.innerHTML = `${avatar}<span>${user.displayName || user.email.split("@")[0]}</span>`;
+    let displayName = user.displayName || user.email.split("@")[0];
+    let avatarUrl = user.photoURL || "";
+
+    try {
+      const res = await fetch(`${API_BASE_URL}/users/${user.uid}`);
+      if (res.ok) {
+        const dbUser = await res.json();
+        if (dbUser.name) displayName = dbUser.name;
+        if (dbUser.avatar_url) avatarUrl = dbUser.avatar_url;
+      }
+    } catch (e) {}
+
+    const avatarImg = avatarUrl
+      ? `<img src="${avatarUrl}" class="user-avatar" alt="avatar" />`
+      : `<img src="https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=00e5ff&color=000" class="user-avatar" alt="avatar" />`;
+
+    userInfoEl.innerHTML = `<a href="profile.html" class="user-pill-link">${avatarImg}<span>${displayName}</span></a>`;
     authBtn.textContent = "Logout";
     authBtn.onclick = async () => {
       await signOut(auth);

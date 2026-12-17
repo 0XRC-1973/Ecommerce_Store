@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile | CodeAlpha Store</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">← Back to Store</a>
+    <div class="nav-actions">
+      <a href="cart.html" class="nav-link">🛒 Cart & Orders</a>
+      <button class="btn-outline" id="logout-btn">Logout</button>
+    </div>
+  </nav>
+
+  <main class="profile-wrapper">
+    <div class="profile-card">
+      <div class="avatar-upload-box">
+        <img id="avatar-preview" src="https://ui-avatars.com/api/?name=User&background=00e5ff&color=000" alt="Profile Photo" class="profile-avatar-lg" />
+        <label for="avatar-input" class="upload-badge" title="Change Photo">📷</label>
+        <input type="file" id="avatar-input" accept="image/*" class="hidden" />
+      </div>
+
+      <h2 id="profile-heading">Loading...</h2>
+      <p id="profile-email-sub" style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;"></p>
+
+      <form id="profile-form" class="profile-form">
+        <div class="form-group">
+          <label for="display-name">Full Name</label>
+          <div class="input-box">
+            <input type="text" id="display-name" placeholder="Enter your name" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email-readonly">Email Address</label>
+          <div class="input-box">
+            <input type="email" id="email-readonly" disabled style="opacity: 0.7; cursor: not-allowed;" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="save-profile-btn">Save Changes</button>
+        <p class="status-msg" id="profile-status"></p>
+      </form>
+    </div>
+  </main>
+
+  <script type="module" src="js/profile.js"></script>
+</body>
+</html>

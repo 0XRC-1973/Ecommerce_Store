@@ -9,7 +9,7 @@ const orderRoutes = require('./routes/orders');
 
 const app = express();
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '5mb' }));
 
 app.get('/', (req, res) => {
   res.json({ message: 'CodeAlpha E-commerce API is running' });
